@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hexforge · Tilemap Editor</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="art.js"></script>
+  <script defer src="map.js"></script>
+  <script defer src="icons.js"></script>
+  <script defer src="editor.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 40 44" width="36" height="40" aria-hidden="true">
+        <path fill="#efbc70" d="M20 1 38 11.4V32L20 42.5 2 32V11.4Z"/>
+        <path fill="#1b1d20" d="M20 4 35.5 13v11l-8.6-8.4-5.2 6.3-6.4-9.1L4.5 25V13Z"/>
+        <circle fill="#efbc70" cx="22.4" cy="12.3" r="3.1"/>
+        <path fill="#1b1d20" d="m4.5 29 10.6-12.2-1.7 6.4 3.1-1.7 6.2 7.8 4-9.4L35.5 28v2L20 39ZM11 30l9 5.2 8-4.6-7.7 1.8Z" fill-rule="evenodd"/>
+      </svg>
+      Hexforge
+    </div>
+    <span class="divider"></span>
+    <div class="anchor">
+      <button id="project" aria-expanded="false"><span id="mapName"></span><i data-icon="down"></i></button>
+      <div id="projectMenu" class="popup" hidden>
+        <button data-action="rename"><i data-icon="pen"></i>Rename map</button>
+        <button data-action="fit"><i data-icon="fit"></i>Fit to view</button>
+        <button data-action="sample"><i data-icon="map"></i>Load example map</button>
+      </div>
+    </div>
+    <div id="saveState"><i data-icon="checkCloud"></i><span>Saved locally</span></div>
+    <nav>
+      <button data-action="new" title="New map"><i data-icon="plus"></i><span>New</span></button>
+      <button data-action="open" title="Open map (Ctrl+O)"><i data-icon="folder"></i><span>Open</span></button>
+      <button data-action="save" title="Save map as JSON (Ctrl+S)"><i data-icon="save"></i><span>Save</span></button>
+      <span class="divider"></span>
+      <button data-action="export" class="primary"><i data-icon="download"></i>Export</button>
+    </nav>
+  </header>
+  <aside>
+    <div class="libraryHead">
+      <div class="row"><h1>Tile library</h1><button data-action="sidebar" title="Collapse library ([)"><i data-icon="panel"></i></button></div>
+      <div class="tabs">
+        <button id="tilesTab" aria-pressed="true"><i data-icon="hex"></i>Tiles</button>
+        <button id="overlaysTab" aria-pressed="false"><i data-icon="layers"></i>Overlays</button>
+      </div>
+      <div class="search">
+        <i data-icon="search"></i><input id="search" placeholder="Search tiles..." autocomplete="off" aria-label="Search library">
+        <kbd>/</kbd><button id="clearSearch" title="Clear search" hidden><i data-icon="x"></i></button>
+      </div>
+    </div>
+    <div id="library"></div>
+    <div class="selected">
+      <div id="preview"></div>
+      <div class="tileInfo"><strong id="selectedName"></strong><span id="angle"></span></div>
+      <button data-action="left" title="Rotate left (Shift+R)"><i data-icon="left"></i></button>
+      <button data-action="right" title="Rotate right (R)"><i data-icon="right"></i></button>
+    </div>
+  </aside>
+  <main>
+    <canvas id="map" aria-label="Hex map canvas"></canvas>
+    <canvas id="ghost" aria-hidden="true"></canvas>
+    <button id="showLibrary" class="dock" title="Show tile library ([)" data-action="sidebar"><i data-icon="panel"></i></button>
+    <div id="tools" class="dock" role="toolbar" aria-label="Map tools"></div>
+    <svg id="compass" viewBox="-45 -62 90 107" aria-hidden="true">
+      <text x="0" y="-43" text-anchor="middle" font-size="16" font-family="Georgia" font-weight="bold" fill="currentColor">N</text>
+      <g stroke="currentColor" fill="none">
+        <circle r="25"/><circle r="22" stroke-width=".7"/><circle r="27" stroke-dasharray=".8 3.44" stroke-width="2"/>
+        <g id="point"><path d="M0 -40 6 0 -6 0Z" fill="#f5eacb"/><path d="M0 -40 0 0 -6 0Z" fill="currentColor"/></g>
+        <use href="#point" transform="rotate(90)"/><use href="#point" transform="rotate(180)"/><use href="#point" transform="rotate(270)"/>
+        <circle r="4" fill="#f5eacb"/><circle r="2" fill="currentColor"/>
+      </g>
+    </svg>
+    <div id="gridDock" class="dock">
+      <button data-action="grid" aria-pressed="true" title="Toggle grid (G)"><i data-icon="grid"></i>Grid</button>
+      <span class="divider"></span>
+      <button id="options" title="View options" aria-expanded="false"><i data-icon="up"></i></button>
+      <div class="popup" id="viewMenu" hidden>
+        <label><input id="gridCheck" type="checkbox" checked>Hex grid</label>
+        <label><input id="numbers" type="checkbox">Coordinates</label>
+        <label><input id="labels" type="checkbox" checked>Map labels</label>
+        <label><input id="north" type="checkbox" checked>Compass</label>
+      </div>
+    </div>
+    <div id="zoomDock" class="dock">
+      <button data-action="minus" title="Zoom out (-)"><i data-icon="minus"></i></button>
+      <button id="percent" data-action="reset" title="Reset zoom (0)">100%</button>
+      <button data-action="plus" title="Zoom in (+)"><i data-icon="plus"></i></button>
+      <span class="divider"></span>
+      <button data-action="fit" title="Fit map (1)"><i data-icon="fit"></i></button>
+    </div>
+    <div id="toast" role="status" hidden></div>
+  </main>
+  <footer>
+    <span><i data-icon="map"></i><b id="size"></b></span><span class="divider"></span>
+    <span><i data-icon="cross"></i><b id="position">X — &nbsp; Y —</b></span>
+    <div class="tips"><span><kbd>Space</kbd> Pan</span><span><kbd>R</kbd> Rotate</span></div>
+    <button data-action="help" title="Keyboard shortcuts (?)"><i data-icon="keyboard"></i>Shortcuts</button>
+  </footer>
+  <input type="file" id="file" accept=".json,application/json" hidden>
+  <dialog><form id="form">
+    <div class="row"><h2></h2><button type="button" data-action="close" title="Close"><i data-icon="x"></i></button></div>
+    <div id="fields"></div>
+    <div id="dialogActions"></div>
+  </form></dialog>
+</body>
+</html>

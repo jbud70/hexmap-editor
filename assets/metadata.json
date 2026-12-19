@@ -1,0 +1,369 @@
+{
+  "coordinate_system": "flat-top, centered; x right and y down; edge index clockwise from north",
+  "radius": 120,
+  "apothem": 103.92304845413263,
+  "viewBox": [
+    -120,
+    -103.92304845413263,
+    240,
+    207.84609690826525
+  ],
+  "hex_outline": [
+    [
+      120,
+      0
+    ],
+    [
+      60.0,
+      103.92304845413263
+    ],
+    [
+      -60.0,
+      103.92304845413263
+    ],
+    [
+      -120,
+      0
+    ],
+    [
+      -60.0,
+      -103.92304845413263
+    ],
+    [
+      60.0,
+      -103.92304845413263
+    ]
+  ],
+  "edge_ports": {
+    "N": {
+      "position": [
+        0.0,
+        -103.92304845413263
+      ],
+      "outward_normal": [
+        0.0,
+        -1.0
+      ]
+    },
+    "NE": {
+      "position": [
+        89.99999999999999,
+        -51.96152422706633
+      ],
+      "outward_normal": [
+        0.8660254037844386,
+        -0.5000000000000001
+      ]
+    },
+    "SE": {
+      "position": [
+        90.0,
+        51.96152422706629
+      ],
+      "outward_normal": [
+        0.8660254037844387,
+        0.4999999999999998
+      ]
+    },
+    "S": {
+      "position": [
+        1.2726902864698882e-14,
+        103.92304845413263
+      ],
+      "outward_normal": [
+        1.2246467991473532e-16,
+        1.0
+      ]
+    },
+    "SW": {
+      "position": [
+        -89.99999999999996,
+        51.961524227066356
+      ],
+      "outward_normal": [
+        -0.8660254037844384,
+        0.5000000000000004
+      ]
+    },
+    "NW": {
+      "position": [
+        -89.99999999999999,
+        -51.96152422706633
+      ],
+      "outward_normal": [
+        -0.8660254037844386,
+        -0.5000000000000001
+      ]
+    }
+  },
+  "features_widths_svg_units": {
+    "road": 4.7,
+    "river": 15,
+    "stream": 2.2,
+    "trail": 2,
+    "rail": 7
+  },
+  "notes": "Feature paths meet edge midpoint at normal direction. Rotate tile in 60-degree increments. Match like feature ports across each shared edge. Tile outlines are a separate layer. Closed terrain is interior-only in this sample. No geographic data or artwork from commercial maps included.",
+  "tiles": [
+    {
+      "id": "clear",
+      "terrain": "clear",
+      "terrain_ports": [],
+      "features": []
+    },
+    {
+      "id": "fields",
+      "terrain": "fields",
+      "terrain_ports": [],
+      "features": []
+    },
+    {
+      "id": "woodland",
+      "terrain": "woodland",
+      "terrain_ports": [],
+      "features": []
+    },
+    {
+      "id": "mixed",
+      "terrain": "mixed",
+      "terrain_ports": [],
+      "features": []
+    },
+    {
+      "id": "hill",
+      "terrain": "hill",
+      "terrain_ports": [],
+      "features": []
+    },
+    {
+      "id": "road-straight",
+      "terrain": "clear",
+      "terrain_ports": [],
+      "features": [
+        {
+          "type": "road",
+          "edges": [
+            "NW",
+            "SE"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-bend",
+      "terrain": "clear",
+      "terrain_ports": [],
+      "features": [
+        {
+          "type": "road",
+          "edges": [
+            "NW",
+            "NE"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-junction",
+      "terrain": "clear",
+      "terrain_ports": [],
+      "features": [
+        {
+          "type": "road",
+          "edges": [
+            "N",
+            "SW",
+            "SE"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "river-straight",
+      "terrain": "clear",
+      "terrain_ports": [],
+      "features": [
+        {
+          "type": "river",
+          "edges": [
+            "N",
+            "S"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "river-bend",
+      "terrain": "clear",
+      "terrain_ports": [],
+      "features": [
+        {
+          "type": "river",
+          "edges": [
+            "NW",
+            "S"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stream",
+      "terrain": "clear",
+      "terrain_ports": [],
+      "features": [
+        {
+          "type": "stream",
+          "edges": [
+            "NE",
+            "SW"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "terrain": "clear",
+      "terrain_ports": [],
+      "features": [
+        {
+          "type": "river",
+          "edges": [
+            "N",
+            "S"
+          ]
+        },
+        {
+          "type": "road",
+          "edges": [
+            "NW",
+            "SE"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "railroad",
+      "terrain": "clear",
+      "terrain_ports": [],
+      "features": [
+        {
+          "type": "rail",
+          "edges": [
+            "NW",
+            "SE"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "settlement",
+      "terrain": "clear",
+      "terrain_ports": [],
+      "features": [
+        {
+          "type": "road",
+          "edges": [
+            "NW",
+            "SE"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trail",
+      "terrain": "clear",
+      "terrain_ports": [],
+      "features": [
+        {
+          "type": "trail",
+          "edges": [
+            "NW",
+            "SE"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "woodland-end",
+      "terrain": "woodland",
+      "terrain_ports": [
+        "N"
+      ],
+      "features": []
+    },
+    {
+      "id": "woodland-straight",
+      "terrain": "woodland",
+      "terrain_ports": [
+        "N",
+        "S"
+      ],
+      "features": []
+    },
+    {
+      "id": "woodland-bend",
+      "terrain": "woodland",
+      "terrain_ports": [
+        "N",
+        "SE"
+      ],
+      "features": []
+    },
+    {
+      "id": "ridge-end",
+      "terrain": "ridge",
+      "terrain_ports": [
+        "N"
+      ],
+      "features": []
+    },
+    {
+      "id": "ridge-straight",
+      "terrain": "ridge",
+      "terrain_ports": [
+        "N",
+        "S"
+      ],
+      "features": []
+    },
+    {
+      "id": "ridge-bend",
+      "terrain": "ridge",
+      "terrain_ports": [
+        "N",
+        "SE"
+      ],
+      "features": []
+    }
+  ],
+  "overlays": {
+    "transport_and_water": [
+      "road",
+      "river",
+      "stream",
+      "trail",
+      "rail"
+    ],
+    "terrain": [
+      "forest",
+      "ridge"
+    ],
+    "straight_ports": [
+      "N",
+      "S"
+    ],
+    "bend60_ports": [
+      "N",
+      "SE"
+    ],
+    "bend120_ports": [
+      "N",
+      "NE"
+    ],
+    "end_ports": [
+      "N"
+    ],
+    "forest_width": 83.2,
+    "ridge_width": 112.65
+  }
+}
